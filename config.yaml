@@ -1,0 +1,36 @@
+# SRE Compliance Checker Configuration
+
+# GitHub App Configuration
+github:
+  app_id: 12345
+  webhook_secret: "your-super-secret-webhook-key-change-me"
+  private_key_path: "./github_app_key.pem"
+
+# Server Configuration
+server:
+  port: 8080
+  host: "localhost"
+
+# Authentication - RBAC Users
+auth:
+  admin:
+    - username: "admin"
+      password: "admin-secure-password-change-me"
+  viewer:
+    - username: "viewer"
+      password: "viewer-password-change-me"
+
+# Scoring Configuration (points)
+scoring:
+  monitoring_yaml:
+    points: 30
+    description: "monitoring.yaml or alerts.ts present"
+  readme:
+    points: 10
+    description: "README.md present"
+  kubernetes:
+    points: 40
+    description: "k8s/ folder with resource limits defined"
+  healthcheck:
+    points: 20
+    description: "healthcheck in docker-compose or manifests"

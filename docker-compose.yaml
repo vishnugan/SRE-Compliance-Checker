@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  sre-compliance-checker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sre-compliance-checker
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml
+      - ./github_app_key.pem:/app/github_app_key.pem:ro
+      - ./templates:/app/templates:ro
+    environment:
+      - GIN_MODE=release
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
